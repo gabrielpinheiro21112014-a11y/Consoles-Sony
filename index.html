@@ -75,6 +75,297 @@
 
     h2 {
       font-size: 1.2rem;
+      margin: 20px 0 12px;
+      color: #dce8f8;
+    }
 
-      
-          
+    .grade {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .grade {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cartao {
+      background-color: #132033;
+      border: 1px solid #243958;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cartao.oculto {
+      display: none;
+    }
+
+    .cartao.realcado {
+      border: 2px solid #57d68a;
+      background-color: #152b25;
+      box-shadow: 0 0 0 2px rgba(87, 214, 138, 0.2);
+    }
+
+    .caixa-imagem {
+      width: 100%;
+      height: 170px;
+      background-color: #0d1624;
+      border: 1px dashed #385582;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .caixa-imagem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .caixa-imagem img.sem-foto {
+      display: none;
+    }
+
+    .aviso-foto {
+      font-size: 0.82rem;
+      color: #9cb2d1;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .caixa-imagem:has(img:not(.sem-foto)) .aviso-foto {
+      display: none;
+    }
+
+    .ano-tag {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #6ab4ff;
+      letter-spacing: 0.5px;
+    }
+
+    .titulo-item {
+      font-size: 1.12rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .descricao {
+      font-size: 0.92rem;
+      color: #c8d6e8;
+    }
+
+    .secao-dualsense {
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body translate="no">
+  <div class="container" translate="no">
+    <header>
+      <h1>Catálogo Consoles PlayStation</h1>
+      <p class="subtitulo">Consoles da Sony e recursos do controle DualSense.</p>
+    </header>
+
+    <div class="barra-filtros" role="group" aria-label="Filtros do catálogo">
+      <button id="btn-todos" class="ativo" onclick="filtrarItens('todos', this)">Todos</button>
+      <button id="btn-mesa" onclick="filtrarItens('mesa', this)">Mesa</button>
+      <button id="btn-portateis" onclick="filtrarItens('portateis', this)">Portáteis</button>
+      <button id="btn-pro" onclick="filtrarItens('pro', this)">Edições Pro</button>
+      <button id="btn-dualsense" onclick="filtrarItens('dualsense', this)">DualSense</button>
+      <button id="btn-destaque" class="destaque-btn" onclick="alternarDestaqueDualSense()">Destaque DualSense</button>
+    </div>
+
+    <h2>Consoles</h2>
+    <div class="grade" id="lista-consoles">
+      <article class="cartao item-catalogo" data-categoria="mesa">
+        <div class="caixa-imagem">
+          <img src="ps1.jpg" alt="PlayStation 1" onerror="marcarSemFoto(this)" />
+          <span class="aviso-foto">Imagem: <strong>ps1.jpg</strong></span>
+        </div>
+        <span class="ano-tag">1994 • MESA</span>
+        <div class="titulo-item">PlayStation 1</div>
+        <p class="descricao">Primeiro console de mesa da Sony com mídia em CD-ROM e grande biblioteca clássica.</p>
+      </article>
+
+      <article class="cartao item-catalogo" data-categoria="mesa">
+        <div class="caixa-imagem">
+          <img src="ps2.jpg" alt="PlayStation 2" onerror="marcarSemFoto(this)" />
+          <span class="aviso-foto">Imagem: <strong>ps2.jpg</strong></span>
+        </div>
+        <span class="ano-tag">2000 • MESA</span>
+        <div class="titulo-item">PlayStation 2</div>
+        <p class="descricao">Console mais vendido da história, com leitor de DVD e retrocompatibilidade com PS1.</p>
+      </article>
+
+      <article class="cartao item-catalogo" data-categoria="portateis">
+        <div class="caixa-imagem">
+          <img src="psp.jpg" alt="PSP" onerror="marcarSemFoto(this)" />
+          <span class="aviso-foto">Imagem: <strong>psp.jpg</strong></span>
+        </div>
+        <span class="ano-tag">2004 • PORTÁTIL</span>
+        <div class="titulo-item">PSP</div>
+        <p class="descricao">Primeiro portátil da linha PlayStation com tela ampla e foco em jogos e multimídia.</p>
+      </article>
+
+      <article class="cartao item-catalogo" data-categoria="mesa">
+        <div class="caixa-imagem">
+          <img src="ps3.jpg" alt="PlayStation 3" onerror="marcarSemFoto(this)" />
+          <span class="aviso-foto">Imagem: <strong>ps3.jpg</strong></span>
+        </div>
+        <span class="ano-tag">2006 • MESA</span>
+        <div class="titulo-item">PlayStation 3</div>
+        <p class="descricao">Introduziu suporte a Blu-ray, alta definição e conectividade online expandida.</p>
+      </article>
+
+      <article class="cartao item-catalogo" data-categoria="portateis">
+        <div class="caixa-imagem">
+          <img src="psvita.jpg" alt="PS Vita" onerror="marcarSemFoto(this)" />
+          <span class="aviso-foto">Imagem: <strong>psvita.jpg</strong></span>
+        </div>
+        <span class="ano-tag">2011 • PORTÁTIL</span>
+        <div class="titulo-item">PS Vita</div>
+        <p class="descricao">Portátil com dois analógicos, tela sensível ao toque e painel traseiro tátil.</p>
+      </article>
+
+      <article class="cartao item-catalogo" data-categoria="mesa">
+        <div class="caixa-imagem">
+          <img src="ps4.jpg" alt="PlayStation 4" onerror="marcarSemFoto(this)" />
+          <span class="aviso-foto">Imagem: <strong>ps4.jpg</strong></span>
+        </div>
+        <span class="ano-tag">2013 • MESA</span>
+        <div class="titulo-item">PlayStation 4</div>
+        <p class="descricao">Arquitetura focada em jogos acessíveis, desempenho direto e compartilhamento rápido.</p>
+      </article>
+
+      <article class="cartao item-catalogo" data-categoria="pro">
+        <div class="caixa-imagem">
+          <img src="ps4pro.jpg" alt="PS4 Pro" onerror="marcarSemFoto(this)" />
+          <span class="aviso-foto">Imagem: <strong>ps4pro.jpg</strong></span>
+        </div>
+        <span class="ano-tag">2016 • EDIÇÃO PRO</span>
+        <div class="titulo-item">PS4 Pro</div>
+        <p class="descricao">Revisão intermediária com maior desempenho gráfico e suporte a resolução 4K.</p>
+      </article>
+
+      <article class="cartao item-catalogo" data-categoria="mesa">
+        <div class="caixa-imagem">
+          <img src="ps5.jpg" alt="PlayStation 5" onerror="marcarSemFoto(this)" />
+          <span class="aviso-foto">Imagem: <strong>ps5.jpg</strong></span>
+        </div>
+        <span class="ano-tag">2020 • MESA</span>
+        <div class="titulo-item">PlayStation 5</div>
+        <p class="descricao">Armazenamento SSD ultrarrápido, áudio 3D e integração com o controle DualSense.</p>
+      </article>
+
+      <article class="cartao item-catalogo" data-categoria="pro">
+        <div class="caixa-imagem">
+          <img src="ps5pro.jpg" alt="PlayStation 5 Pro" onerror="marcarSemFoto(this)" />
+          <span class="aviso-foto">Imagem: <strong>ps5pro.jpg</strong></span>
+        </div>
+        <span class="ano-tag">2024 • EDIÇÃO PRO</span>
+        <div class="titulo-item">PlayStation 5 Pro</div>
+        <p class="descricao">Modelo avançado da geração PS5 com GPU reforçada e recursos gráficos aprimorados.</p>
+      </article>
+    </div>
+
+    <section class="secao-dualsense" id="secao-dualsense">
+      <h2>Controle DualSense</h2>
+      <div class="grade">
+        <article class="cartao item-catalogo dualsense-card" data-categoria="dualsense">
+          <div class="caixa-imagem">
+            <img src="dualsense.jpg" alt="Controle DualSense" onerror="marcarSemFoto(this)" />
+            <span class="aviso-foto">Imagem: <strong>dualsense.jpg</strong></span>
+          </div>
+          <span class="ano-tag">RECURSO • DUALSENSE</span>
+          <div class="titulo-item">Gatilhos Adaptáveis</div>
+          <p class="descricao">Resistência dinâmica nos botões L2 e R2 para simular tensão de cordas, freios e ações nos jogos.</p>
+        </article>
+
+        <article class="cartao item-catalogo dualsense-card" data-categoria="dualsense">
+          <div class="caixa-imagem">
+            <img src="dualsense-tatil.jpg" alt="Resposta Tátil do DualSense" onerror="marcarSemFoto(this)" />
+            <span class="aviso-foto">Imagem: <strong>dualsense-tatil.jpg</strong></span>
+          </div>
+          <span class="ano-tag">RECURSO • DUALSENSE</span>
+          <div class="titulo-item">Resposta Tátil</div>
+          <p class="descricao">Vibrações detalhadas que transmitem diferentes superfícies, impactos e ambientes.</p>
+        </article>
+
+        <article class="cartao item-catalogo dualsense-card" data-categoria="dualsense">
+          <div class="caixa-imagem">
+            <img src="dualsense-audio.jpg" alt="Áudio e Microfone do DualSense" onerror="marcarSemFoto(this)" />
+            <span class="aviso-foto">Imagem: <strong>dualsense-audio.jpg</strong></span>
+          </div>
+          <span class="ano-tag">RECURSO • DUALSENSE</span>
+          <div class="titulo-item">Microfone, Alto-falante e Botão Criar</div>
+          <p class="descricao">Microfone embutido para conversa rápida, alto-falante integrado e botão Criar para capturas.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function marcarSemFoto(imgElement) {
+      imgElement.classList.add("sem-foto");
+    }
+
+    function filtrarItens(categoria, botaoClicado) {
+      var botoesFiltro = document.querySelectorAll(".barra-filtros button:not(.destaque-btn)");
+      for (var i = 0; i < botoesFiltro.length; i++) {
+        botoesFiltro[i].classList.remove("ativo");
+      }
+      if (botaoClicado) {
+        botaoClicado.classList.add("ativo");
+      }
+
+      var itens = document.querySelectorAll(".item-catalogo");
+      for (var j = 0; j < itens.length; j++) {
+        var catItem = itens[j].getAttribute("data-categoria");
+        if (categoria === "todos" || catItem === categoria) {
+          itens[j].classList.remove("oculto");
+        } else {
+          itens[j].classList.add("oculto");
+        }
+      }
+    }
+
+    function alternarDestaqueDualSense() {
+      var btnDestaque = document.getElementById("btn-destaque");
+      var cardsDualSense = document.querySelectorAll(".dualsense-card");
+      var ativando = !btnDestaque.classList.contains("ativo");
+
+      if (ativando) {
+        btnDestaque.classList.add("ativo");
+      } else {
+        btnDestaque.classList.remove("ativo");
+      }
+
+      for (var i = 0; i < cardsDualSense.length; i++) {
+        if (ativando) {
+          cardsDualSense[i].classList.remove("oculto");
+          cardsDualSense[i].classList.add("realcado");
+        } else {
+          cardsDualSense[i].classList.remove("realcado");
+        }
+      }
+
+      if (ativando) {
+        var secao = document.getElementById("secao-dualsense");
+        if (secao && secao.scrollIntoView) {
+          secao.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    }
+  </script>
+</body>
+</html>
